@@ -94,7 +94,7 @@ export class IdentifyJITTargets extends Pass<Grammar,Grammar> {
         }
 
 
-        console.log(`Identified new JIT target: ${newEmbedName}`);
+        // console.log(`Identified new JIT target: ${newEmbedName}`);
         
         const jitG = new JITGrammar(newG, sharedTape, newEmbedName);
         

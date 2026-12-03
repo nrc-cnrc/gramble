@@ -60,7 +60,8 @@ export class CheckStructuralParams extends Pass<TST,TST> {
                     `This looks like an assignment to '${t.child.op.text}', but ` +
                     "isn't in an appropriate position for one and will be ignored.")
                     .localize(t.child.pos).msgTo(msgs);
-                t.child = t.child.child;
+                    // The child's sibling has the content before the assignment.
+                    t.child = t.child.sibling;
             }
 
             // don't bother doing structural param checks on ErrorOps
@@ -88,11 +89,14 @@ export class CheckStructuralParams extends Pass<TST,TST> {
         const msgs: Message[] = [];
 
         // siblings of assignments don't get assigned to anything
-        if (!(t.sibling instanceof TstEmpty)) {
-                Warn("This content does not get " +
-                    "assigned to anything and will be ignored.")
-                    .localize(t.sibling.pos).msgTo(msgs);
-        }
+        // An assignment won't have siblings if it's constructed properly.
+        // Wayward assignments are caught elsewhere so we don't need to check here.
+        // if (!(t.sibling instanceof TstEmpty)) {
+        //     env.logDebug("Ignoring unassigned content.");
+        //     Warn("Ignoring unassigned content.",
+        //         "This content does not get assigned to anything and will be ignored.")
+        //         .localize(t.sibling.pos).msgTo(msgs)
+        // }
 
         // assignment needs something in its .child param.  if
         // it's empty, issue a warning.
@@ -188,11 +192,13 @@ export class CheckStructuralParams extends Pass<TST,TST> {
         }
 
         // if there's something in the sibling, but it's forbidden, warn about it.
+        // Favour the sibling over the current because it came first in the source.
         if (siblingRequired(t.op) == "forbidden"
                 && !(t.sibling instanceof TstEmpty)) {
             Warn("Ignoring unassigned content",
                 "This content does not get assigned to anything and will be ignored.")
-                .localize(t.sibling.pos).msgTo(msgs)
+                .localize(t.pos).msgTo(msgs)
+            result = t.sibling;
         }
 
         return result.msg(msgs);

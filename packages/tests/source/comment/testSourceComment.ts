@@ -59,7 +59,6 @@ describe(`Source ${DIR}`, function() {
             {text: "foo", gloss: "run"},
             {text: "moo", gloss: "jump"},
         ],
-        verbose: VERBOSE_DEBUG,
     });
 
     testSrc({
@@ -68,7 +67,6 @@ describe(`Source ${DIR}`, function() {
             {text: "bar", gloss: "-1SG"},
             {text: "baz", gloss: "-2SG"},
         ],
-        verbose: VERBOSE_DEBUG,
     });
 
     // was source basic5b
@@ -140,8 +138,8 @@ describe(`Source ${DIR}`, function() {
                 'with table op with empty text content ' +
                 '& non-empty comment content on the next line',
         results: [
-            {text:"bar", gloss:"-1SG"},
-            {text:"baz", gloss:"-2SG"},
+            {text:"foobar", gloss:"-1SG"},
+            {text:"foobaz", gloss:"-2SG"},
         ],
         errors: [
             Error(0, 4, "Implicit 'table' operator requires header(s)"),
@@ -155,10 +153,12 @@ describe(`Source ${DIR}`, function() {
 		desc: '6b. Column comment on assignment line, with empty text content ' +
                 '& non-empty comment content on the next line',
         results: [
-            {text:"bar", gloss:"-1SG"},
-            {text:"baz", gloss:"-2SG"},
+            {text:"foobar", gloss:"-1SG"},
+            {text:"foobaz", gloss:"-2SG"},
         ],
         errors: [
+            Error(0, 4, "Implicit 'table' operator requires header(s)"),
+            Warning(0, 4, "No content for implicit 'table' operator"),
             Warning(1, 1, "'text' in an unexpected column"),
         ],
     });
@@ -173,6 +173,8 @@ describe(`Source ${DIR}`, function() {
         ],
         errors: [
             Warning(0, 0, "No content for symbol 'verb'"),
+            Error(0, 4, "Implicit 'table' operator requires header(s)"),
+            Warning(0, 4, "No content for implicit 'table' operator"),
             Error(1, 1, "Implicit 'table' operator requires header(s)"),
             Warning(1, 1, "No content for implicit 'table' operator"),
             Warning(1, 1, "'%text' in an unexpected column"),
@@ -315,6 +317,9 @@ describe(`Source ${DIR}`, function() {
             {text: "moobar", gloss: "jump-1SG"},
             {text: "foobaz", gloss: "run-2SG"},
             {text: "moobaz", gloss: "jump-2SG"},
+        ],
+        errors: [
+            Warning(4, 1, "Ignoring unassigned content"),
         ],
     });
 

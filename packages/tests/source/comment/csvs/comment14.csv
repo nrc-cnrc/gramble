@@ -2,8 +2,8 @@ verb=, table:  , text, gloss
      ,         , foo,  run
      ,         , moo,  jump
 
-     , %test:  , text, gloss
-     ,         , goo,  walk
+     , %testnot:, text, gloss
+     ,          , goo,  walk
 
 suffix=, table:, text, gloss
        ,       , bar,  -1SG

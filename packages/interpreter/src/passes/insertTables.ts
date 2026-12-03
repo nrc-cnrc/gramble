@@ -20,37 +20,55 @@ export class InsertTables extends AutoPass<TST> {
 
     public postTransform(t: TST, env: PassEnv): TST {
         switch (t.tag) {
-            case "op":         return this.handleOp(t);
-            case "collection": return this.handleCollection(t);
+            case "collection": return this.handleCollection(t, env);
+            case "grid":       return this.handleGrid(t, env);
+            case "op":         return this.handleOp(t, env);
             default:           return t;
         }
     }
 
-    public handleCollection(t: TstCollection): TST {
+    public handleCollection(t: TstCollection, env: PassEnv): TST {
         const newChildren = t.children.map(c => {
             if (c instanceof TstGrid) {
-                return new TstOp(c.cell, new AutoTableOp(), 
-                                new TstEmpty(), c);
+                // if the TstGrid has siblings, they become sibling of the new AutoTableOp.
+                const sibling = c.sibling
+                c.sibling = new TstEmpty();
+                return new TstOp(c.cell, new AutoTableOp(), sibling, c);
             }
             return c;
         })
         return new TstCollection(t.cell, newChildren);
     }
 
-    public handleOp(t: TstOp): TST {
-
+    public handleGrid(t: TstGrid, env: PassEnv): TST {
         // TstGrid siblings are always interpreted as tables
         if (t.sibling instanceof TstGrid) {
-            t.sibling = new TstOp(t.sibling.cell, new AutoTableOp(),
-                                new TstEmpty(), t.sibling);
+            // if the TstGrid has siblings, they become sibling of the new AutoTableOp.
+            const sibling = t.sibling.sibling;
+            t.sibling.sibling = new TstEmpty(); 
+            t.sibling = new TstOp(t.sibling.cell, new AutoTableOp(), sibling, t.sibling);
+        }
+
+        return t;
+    }
+
+    public handleOp(t: TstOp, env: PassEnv): TST {
+        // TstGrid siblings are always interpreted as tables
+        if (t.sibling instanceof TstGrid) {
+            // if the TstGrid has siblings, they become sibling of the new AutoTableOp.
+            const sibling = t.sibling.sibling;
+            t.sibling.sibling = new TstEmpty(); 
+            t.sibling = new TstOp(t.sibling.cell, new AutoTableOp(), sibling, t.sibling);
         }
 
         // if the op forbids a grid to the right (e.g. it needs another
         // operator), but there's a grid, that's fine, just insert an implicit
         // table op between the op and its child.
         if (childMustBeGrid(t.op) == "forbidden" && t.child instanceof TstGrid) {
-            t.child = new TstOp(t.child.cell, new AutoTableOp(), 
-                                new TstEmpty(), t.child);
+            // if the TstGrid has siblings, they become sibling of the new AutoTableOp.
+            const sibling = t.child.sibling;
+            t.child.sibling = new TstEmpty();
+            t.child = new TstOp(t.child.cell, new AutoTableOp(), sibling, t.child);
         }
 
         return t;

@@ -1,0 +1,9 @@
+word=, table:, text, gloss
+     ,       , foo,  run
+     ,       , moo,  jump
+     ,
+     , table:, text, gloss
+     ,       , goo,  walk
+     ,
+     , or:, text, gloss
+     ,    , hoo,  hide
