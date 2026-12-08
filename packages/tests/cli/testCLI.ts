@@ -605,9 +605,9 @@ describe(`${cliTestSuiteName(module)}`, function() {
     });
 
     testCLI({
-        desc: 'g9d. test generate: gramble generate source/basic/csvs/basic5c.csv',
-        command: `gramble generate source/basic/csvs/basic5c.csv ` +
-                '-s basic5c.word',
+        desc: 'g9d. test generate: gramble generate source/basic/csvs/basic5b.csv',
+        command: `gramble generate source/basic/csvs/basic5b.csv ` +
+                '-s basic5b.word',
         results: [
             'gloss,text',
             '"-1SG","bar"',
@@ -615,28 +615,28 @@ describe(`${cliTestSuiteName(module)}`, function() {
         ],
         errors: [
             "Compilation errors/warnings:",
-            "⚠️ basic5c:2:3: WARNING: No content cells found for these header(s); " +
+            "⚠️ basic5b:2:3: WARNING: No content cells found for these header(s); " +
                 "assuming empty values.",
         ],
     });
 
     testCLI({
-        desc: 'g9e. test generate: gramble generate source/basic/csvs/basic5c.csv -S',
-        command: `gramble generate source/basic/csvs/basic5c.csv ` +
-                '-s basic5c.word -S',
+        desc: 'g9e. test generate: gramble generate source/basic/csvs/basic5b.csv -S',
+        command: `gramble generate source/basic/csvs/basic5b.csv ` +
+                '-s basic5b.word -S',
         results: [],
         errors: [
             "Compilation errors/warnings:",
-            "⚠️ basic5c:2:3: WARNING: No content cells found for these header(s); " +
+            "⚠️ basic5b:2:3: WARNING: No content cells found for these header(s); " +
                 "assuming empty values.",
             "Generation not run because source has 1 Gramble error.",
         ],
     });
 
     testCLI({
-        desc: 'g9f. test generate: gramble generate source/basic/csvs/basic5c.csv -F',
-        command: `gramble generate source/basic/csvs/basic5c.csv ` +
-                '-s basic5c.word -F',
+        desc: 'g9f. test generate: gramble generate source/basic/csvs/basic5b.csv -F',
+        command: `gramble generate source/basic/csvs/basic5b.csv ` +
+                '-s basic5b.word -F',
         results: [
             'gloss,text',
             '"-1SG","bar"',
@@ -644,15 +644,15 @@ describe(`${cliTestSuiteName(module)}`, function() {
         ],
         errors: [
             "Compilation errors/warnings:",
-            "⚠️ basic5c:2:3: WARNING: No content cells found for these header(s); " +
+            "⚠️ basic5b:2:3: WARNING: No content cells found for these header(s); " +
                 "assuming empty values.",
         ],
     });
 
     testCLI({
-        desc: 'g9g. test generate: gramble generate source/basic/csvs/basic5c.csv -SF',
-        command: `gramble generate source/basic/csvs/basic5c.csv ` +
-                '-s basic5c.word -SF',
+        desc: 'g9g. test generate: gramble generate source/basic/csvs/basic5b.csv -SF',
+        command: `gramble generate source/basic/csvs/basic5b.csv ` +
+                '-s basic5b.word -SF',
         results: [
             'gloss,text',
             '"-1SG","bar"',
@@ -660,7 +660,7 @@ describe(`${cliTestSuiteName(module)}`, function() {
         ],
         errors: [
             "Compilation errors/warnings:",
-            "⚠️ basic5c:2:3: WARNING: No content cells found for these header(s); " +
+            "⚠️ basic5b:2:3: WARNING: No content cells found for these header(s); " +
                 "assuming empty values.",
             "Generation running even though source has 1 Gramble error.",
         ],
@@ -1062,8 +1062,8 @@ describe(`${cliTestSuiteName(module)}`, function() {
     });
 
     testCLI({
-        desc: 's10d. test sample: gramble sample source/basic/csvs/basic5c.csv',
-        command: 'gramble sample source/basic/csvs/basic5c.csv -s basic5c.word ' +
+        desc: 's10d. test sample: gramble sample source/basic/csvs/basic5b.csv',
+        command: 'gramble sample source/basic/csvs/basic5b.csv -s basic5b.word ' +
                 '--seed',
         results: [
             'gloss,text',
@@ -1075,27 +1075,27 @@ describe(`${cliTestSuiteName(module)}`, function() {
         ],
         errors: [
             "Compilation errors/warnings:",
-            "⚠️ basic5c:2:3: WARNING: No content cells found for these header(s); " +
+            "⚠️ basic5b:2:3: WARNING: No content cells found for these header(s); " +
                 "assuming empty values.",
         ],
     });
 
     testCLI({
-        desc: 's10e. test sample: gramble sample source/basic/csvs/basic5c.csv -S',
-        command: 'gramble sample source/basic/csvs/basic5c.csv -s basic5c.word ' +
+        desc: 's10e. test sample: gramble sample source/basic/csvs/basic5b.csv -S',
+        command: 'gramble sample source/basic/csvs/basic5b.csv -s basic5b.word ' +
                 '--seed -S',
         results: [],
         errors: [
             "Compilation errors/warnings:",
-            "⚠️ basic5c:2:3: WARNING: No content cells found for these header(s); " +
+            "⚠️ basic5b:2:3: WARNING: No content cells found for these header(s); " +
                 "assuming empty values.",
             "Sampling not run because source has 1 Gramble error.",
         ],
     });
 
     testCLI({
-        desc: 's10f. test sample: gramble sample source/basic/csvs/basic5c.csv -F',
-        command: 'gramble sample source/basic/csvs/basic5c.csv -s basic5c.word ' +
+        desc: 's10f. test sample: gramble sample source/basic/csvs/basic5b.csv -F',
+        command: 'gramble sample source/basic/csvs/basic5b.csv -s basic5b.word ' +
                 '--seed -F',
         results: [
             'gloss,text',
@@ -1107,14 +1107,14 @@ describe(`${cliTestSuiteName(module)}`, function() {
         ],
         errors: [
             "Compilation errors/warnings:",
-            "⚠️ basic5c:2:3: WARNING: No content cells found for these header(s); " +
+            "⚠️ basic5b:2:3: WARNING: No content cells found for these header(s); " +
                 "assuming empty values.",
         ],
     });
 
     testCLI({
-        desc: 's10g. test sample: gramble sample source/basic/csvs/basic5c.csv -SF',
-        command: 'gramble sample source/basic/csvs/basic5c.csv -s basic5c.word ' +
+        desc: 's10g. test sample: gramble sample source/basic/csvs/basic5b.csv -SF',
+        command: 'gramble sample source/basic/csvs/basic5b.csv -s basic5b.word ' +
                 '--seed -SF',
         results: [
             'gloss,text',
@@ -1126,7 +1126,7 @@ describe(`${cliTestSuiteName(module)}`, function() {
         ],
         errors: [
             "Compilation errors/warnings:",
-            "⚠️ basic5c:2:3: WARNING: No content cells found for these header(s); " +
+            "⚠️ basic5b:2:3: WARNING: No content cells found for these header(s); " +
                 "assuming empty values.",
             "Sampling running even though source has 1 Gramble error.",
         ],
