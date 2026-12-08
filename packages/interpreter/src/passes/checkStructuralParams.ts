@@ -46,22 +46,22 @@ export class CheckStructuralParams extends Pass<TST,TST> {
             // if it's going to be an assignment, create an error 
             // and replace it with its child
             if (t.sibling instanceof TstOp 
-                 && t.sibling.op instanceof SymbolOp) {
+                    && t.sibling.op instanceof SymbolOp) {
                 Err(`Wayward assignment: '${t.sibling.op.text}'.`,
                     `This looks like an assignment to '${t.sibling.op.text}', but ` +
                     "isn't in an appropriate position for one and will be ignored.")
                     .localize(t.sibling.pos).msgTo(msgs);
-                t.sibling = t.sibling.child;
+                t.sibling = t.sibling.sibling;
             }
         
-            if (t.child instanceof TstOp && 
-                t.child.op instanceof SymbolOp) {
+            if (t.child instanceof TstOp
+                    && t.child.op instanceof SymbolOp) {
                 Err(`Wayward assignment: '${t.child.op.text}'`,
                     `This looks like an assignment to '${t.child.op.text}', but ` +
                     "isn't in an appropriate position for one and will be ignored.")
                     .localize(t.child.pos).msgTo(msgs);
-                    // The child's sibling has the content before the assignment.
-                    t.child = t.child.sibling;
+                // The child's sibling has the content before the assignment.
+                t.child = t.child.sibling;
             }
 
             // don't bother doing structural param checks on ErrorOps
@@ -85,7 +85,7 @@ export class CheckStructuralParams extends Pass<TST,TST> {
     // If we throw an error msg from, say, handleOp, then any messages already
     // accumulated are dropped on the floor.
 
-    public handleAssignment(t: TstOp, env: PassEnv): Msg<TST> {        
+    public handleAssignment(t: TstOp, env: PassEnv): Msg<TST> {
         const msgs: Message[] = [];
 
         // siblings of assignments don't get assigned to anything

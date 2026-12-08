@@ -147,15 +147,14 @@ describe(`Source ${DIR}`, function() {
     testSrc({
 		desc: '5b. Assignment beside another assignment above a binary op (or)',
         results: [
-            {text: "moo", gloss: "jump"},
-            {text: "moobaz", gloss: "jump-2SG"},
-            {text: "moobar", gloss: "jump-1SG"},
-            {text: "foo", gloss: "run"},
-            {text: "foobaz", gloss: "run-2SG"},
-            {text: "foobar", gloss: "run-1SG"}
+            {}
+            // {text: "moo", gloss: "jump"},
+            // {text: "foo", gloss: "run"},
         ],
         errors: [
-            Error(9, 1, "Wayward assignment: 'suffixed'.")
+            Warning(9, 0, "No content for symbol 'word'"),
+            Error(9, 1, "Wayward assignment: 'suffixed'."),
+            Error(12, 1, "Missing content for 'or' operator"),
         ]
     });
     
@@ -443,42 +442,48 @@ describe(`Source ${DIR}`, function() {
     testSrc({
         desc: '12a. Wayward assignment + or op (col 1)',
         results: [
-            {text: "goo"},
-            {text: "foobar", gloss: "run-1SG"},
-            {text: "foobaz", gloss: "run-2SG"},
-            {text: "moobar", gloss: "jump-1SG"},
-            {text: "moobaz", gloss: "jump-2SG"},
+            {},
+            // {text: "foobar", gloss: "run-1SG"},
+            // {text: "foobaz", gloss: "run-2SG"},
+            // {text: "moobar", gloss: "jump-1SG"},
+            // {text: "moobaz", gloss: "jump-2SG"},
         ],
         errors: [
+            Warning(8, 0, "No content for symbol 'word'"),
             Error(8, 1, "Wayward assignment: 'word2'."),
+            Error(11, 1, "Missing content for 'or' operator"),
         ],
     });
 
     testSrc({
         desc: '12b. Wayward assignment + or op (col 0)',
         results: [
-            {text: "goo"},
-            {text: "foobar", gloss: "run-1SG"},
-            {text: "foobaz", gloss: "run-2SG"},
-            {text: "moobar", gloss: "jump-1SG"},
-            {text: "moobaz", gloss: "jump-2SG"},
+            {},
+            // {text: "foobar", gloss: "run-1SG"},
+            // {text: "foobaz", gloss: "run-2SG"},
+            // {text: "moobar", gloss: "jump-1SG"},
+            // {text: "moobaz", gloss: "jump-2SG"},
         ],
         errors: [
+            Warning(8, 0, "No content for symbol 'word'"),
             Error(8, 1, "Wayward assignment: 'word2'."),
+            Error(11, 0, "Missing content for 'or' operator"),
         ],
     });
 
     testSrc({
         desc: '12c. Wayward assignment with table op + or op',
         results: [
-            {text: "goo"},
-            {text: "foobar", gloss: "run-1SG"},
-            {text: "foobaz", gloss: "run-2SG"},
-            {text: "moobar", gloss: "jump-1SG"},
-            {text: "moobaz", gloss: "jump-2SG"},
+            {},
+            // {text: "foobar", gloss: "run-1SG"},
+            // {text: "foobaz", gloss: "run-2SG"},
+            // {text: "moobar", gloss: "jump-1SG"},
+            // {text: "moobaz", gloss: "jump-2SG"},
         ],
         errors: [
+            Warning(8, 0, "No content for symbol 'word'"),
             Error(8, 1, "Wayward assignment: 'word2'."),
+            Error(11, 1, "Missing content for 'or' operator"),
         ],
     });
 
